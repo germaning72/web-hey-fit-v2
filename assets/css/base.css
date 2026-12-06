@@ -1,19 +1,38 @@
 /* Hey Fit — base: variables de marca, reset, tipografía y utilidades */
-:root{color-scheme:light;--blue:#1668D0;--navy:#0B1F4D;--lime:#DDE81F;--ink:#0B1F4D;--soft:#33415F;--ff:'Abril Fatface',Georgia,serif}
+:root{color-scheme:light;
+  /* Paleta V2 */
+  --bg:#F5F6ED;      /* fondo principal (blanco crema) */
+  --ink:#153B33;     /* títulos, botones principales y pie (verde oscuro) */
+  --soft:#5E6E61;    /* texto descriptivo (gris verdoso) */
+  --card:#E6EBDD;    /* tarjetas informativas (verde pastel) */
+  --line:#D5DBCE;    /* bordes y divisores */
+  --lime:#C9F052;    /* botones destacados (verde lima) */
+  --olive:#81951C;   /* acentos (verde oliva) */
+  --ink2:#1F4C42;    /* tarjetas sobre fondo verde oscuro */
+  --ondark:#C9D3C4;  /* texto secundario sobre verde oscuro */
+  /* alias heredados de la V1 */
+  --navy:var(--ink);--blue:var(--ink);
+  --ff:'Abril Fatface',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:var(--ff);font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
 h2{font-size:clamp(40px,5vw,68px)}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(56px,7vw,96px) max(5vw,18px)}
-.eyebrow{font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--blue);margin-bottom:12px;display:block}
+.band{padding:clamp(72px,9vw,124px) max(5vw,18px)}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:16px;display:block}
+.eyebrow .num{color:var(--olive)}
+.dark .eyebrow .num{color:var(--ondark)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-.pill{border-radius:999px;padding:9px 18px;font-weight:600;font-size:16px;background:#fff;display:inline-block}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.hi{background:var(--lime);color:var(--ink)}
+.btn.out{border-color:var(--ink);color:var(--ink);background:transparent}
+.dark .btn.out{border-color:#fff;color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.pill{border-radius:999px;padding:9px 18px;font-weight:600;font-size:16px;background:var(--bg);display:inline-block}
 .grid{display:grid;gap:16px}
-.card{border-radius:28px;padding:26px}
+.card{border-radius:22px;padding:26px}

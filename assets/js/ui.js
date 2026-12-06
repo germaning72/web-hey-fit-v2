@@ -1,5 +1,5 @@
 // Comportamientos generales: franja de beneficios, sombra del header, animación al hacer scroll y formularios.
-import { BENEFITS } from './data.js?v=13';
+import { BENEFITS } from './data.js?v=14';
 
 const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -48,5 +48,25 @@ export function initNewsletter() {
     e.preventDefault();
     document.getElementById('nlr').textContent = '¡Gracias! Te avisaremos de los próximos lanzamientos.';
     form.reset();
+  });
+}
+
+// Presentaciones especiales y merch: dos pestañas para mostrar un solo grupo de tarjetas a la vez.
+export function initExtras() {
+  const tabs = [...document.querySelectorAll('#xtra [role="tab"]')];
+  if (!tabs.length) return;
+  const select = (t) => tabs.forEach((x) => {
+    const on = x === t;
+    x.setAttribute('aria-selected', on);
+    x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(n); n.focus();
+    });
   });
 }

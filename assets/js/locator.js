@@ -16,10 +16,10 @@ const LIMA = { lat: -12.1211, lon: -77.0297, label: 'Miraflores, Lima', area: 'M
 
 // Categorías del filtro "Tipo de tienda"
 export const CATEGORIES = {
-  super: { label: 'Supermercado', color: '#1D47B8', gmaps: 'supermercado' },
-  conv: { label: 'Tienda de conveniencia', color: '#B4214B', gmaps: 'tienda de conveniencia' },
-  mini: { label: 'Minimarket / bodega', color: '#0B7470', gmaps: 'minimarket' },
-  fuel: { label: 'Grifo', color: '#B0141C', gmaps: 'grifo' }
+  super: { label: 'Supermercado', color: '#153B33', gmaps: 'supermercado' },
+  conv: { label: 'Tienda de conveniencia', color: '#E76B96', gmaps: 'tienda de conveniencia' },
+  mini: { label: 'Minimarket / bodega', color: '#81951C', gmaps: 'minimarket' },
+  fuel: { label: 'Grifo', color: '#DC3C40', gmaps: 'grifo' }
 };
 
 // Cadenas destacadas (filtro por nombre o marca). Cada una tiene su logo en assets/img/marcas/<id>.webp
@@ -168,20 +168,13 @@ export function initLocator() {
   const state = { center: null, stores: [], brand: 'all', map: null, layer: null, me: null, view: 'map' };
 
   // Chips de cadenas
+  // Filtro de cadenas: un solo selector "Mostrar" (antes una fila de logos)
   const chips = $('brands');
-  chips.innerHTML = [{ id: 'all', label: 'Todas las cadenas' }, ...BRANDS]
-    .map((b) => b.id === 'all'
-      ? `<button type="button" class="chip" data-b="all" aria-pressed="true">${b.label}</button>`
-      : `<button type="button" class="chip logo" data-b="${b.id}" aria-pressed="false" aria-label="${b.label}" title="${b.label}"><img src="${LOGO(b.id)}" alt=""${b.sq ? ' class="sq"' : ''}></button>`).join('');
-  chips.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    state.brand = b.dataset.b;
-    chips.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    render();
-  });
+  chips.innerHTML = `<label for="brandsel">Mostrar</label><select id="brandsel"><option value="all">Todas las cadenas</option>${BRANDS.map((b) => `<option value="${b.id}">${b.label}</option>`).join('')}</select>`;
+  $('brandsel').addEventListener('change', (e) => { state.brand = e.target.value; state.showAll = false; render(); });
 
   // Leyenda
-  $('legend').innerHTML = `<span><img src="${ME_ICON}" alt="" class="me">Tu ubicación</span><span><b class="lg">LOGO</b>Cadena</span>` + Object.values(CATEGORIES)
+  $('legend').innerHTML = `<span><img src="${ME_ICON}" alt="" class="me">Tu ubicación</span>` + Object.values(CATEGORIES)
     .map((c) => `<span><i style="background:${c.color}"></i>${c.label}</span>`).join('');
 
   const brandOf = (s) => BRANDS.find((b) => b.re.test(`${s.name} ${s.brand}`));
@@ -292,7 +285,7 @@ export function initLocator() {
     if (!list.length) {
       ul.innerHTML = '<li class="empty">No encontramos tiendas con ese filtro. Prueba otra cadena, otro tipo de tienda o amplía el radio.</li>';
     } else {
-      ul.innerHTML = top.slice(0, 25).map((s, i) => {
+      ul.innerHTML = top.slice(0, state.showAll ? 25 : 5).map((s, i) => {
         const c = CATEGORIES[s.cat];
         return `<li><button type="button" class="st" data-i="${i}">
           ${brandOf(s) ? `<img class="blogo" src="${LOGO(brandOf(s).id)}" alt="">` : `<span class="dot" style="background:${c.color}"></span>`}
@@ -307,11 +300,16 @@ export function initLocator() {
         state.layer?.eachLayer((m) => { const p = m.getLatLng?.(); if (p && p.lat === s.lat && p.lng === s.lon) m.openPopup(); });
       }));
     }
+    const more = $('more');
+    if (more) { const n = Math.min(top.length, 25); more.hidden = n <= 5; more.textContent = state.showAll ? 'Ver menos' : `Ver todas (${n})`; }
     $('count').textContent = `${list.length} tienda${list.length === 1 ? '' : 's'} cerca de ${state.center.label}`;
   }
 
+  $('more')?.addEventListener('click', () => { state.showAll = !state.showAll; render(); });
+
   async function search(center) {
     state.center = center;
+    state.showAll = false;
     const radius = +$('radio').value;
     status(`Buscando tiendas a ${radius / 1000} km de <b>${esc(center.label)}</b>…`);
     root.classList.add('loading');
@@ -368,6 +366,6 @@ export function initLocator() {
     );
   });
 
-  $('canal').addEventListener('change', () => render());
+  $('canal').addEventListener('change', () => { state.showAll = false; render(); });
   $('radio').addEventListener('change', () => { if (state.center) search(state.center); });
 }

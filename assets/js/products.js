@@ -1,5 +1,5 @@
 // Módulo Productos: selector de sabor, selector de formato y quiz "¿Cuál es tu mood hoy?".
-import { FLAVORS, FORMATS, MOODS, productImage } from './data.js?v=13';
+import { FLAVORS, FORMATS, MOODS, productImage } from './data.js?v=14';
 
 export function initProducts() {
   const $ = (id) => document.getElementById(id);
@@ -12,7 +12,7 @@ export function initProducts() {
   seg.innerHTML = Object.entries(FORMATS)
     .map(([k, v]) => `<button type="button" data-fm="${k}">${v.label}</button>`).join('');
   flv.innerHTML = Object.entries(FLAVORS)
-    .map(([k, v]) => `<button type="button" data-fl="${k}"><span class="th" style="background:${v.circle}"><img src="${productImage('can', k)}" alt=""></span><span><b style="color:${v.accent}">${v.name}</b><small>${v.flavor}</small></span></button>`).join('');
+    .map(([k, v]) => `<button type="button" data-fl="${k}"><span class="th" style="background:${v.circle}"><img src="${productImage('can', k)}" alt=""></span><span><b>${v.name}</b><small>${v.flavor}</small></span></button>`).join('');
   moods.innerHTML = MOODS
     .map(([label, k]) => `<button type="button" data-fl="${k}">${label}</button>`).join('');
 
@@ -31,22 +31,18 @@ export function initProducts() {
     img.alt = `Hey Fit ${f.name} en ${m.label}`;
     if (animate) { img.classList.remove('swap'); void img.offsetWidth; img.classList.add('swap'); }
 
-    $('ptag').textContent = f.tag; $('ptag').style.color = f.accent;
-    $('pe').style.color = f.accent;
-    $('pname').textContent = f.name; $('pname').style.color = f.accent;
+    $('ptag').textContent = f.tag; $('ptag').style.boxShadow = `inset 0 0 0 2px ${f.accent}`;
+    $('pname').textContent = f.name;
     $('pfl').textContent = 'Sabor ' + f.flavor;
     $('pdesc').textContent = f.desc;
     $('pnotes').innerHTML = f.notes.map((n) => `<span class="pill">${n}</span>`).join('');
     $('pml').textContent = m.ml; $('pkind').textContent = m.kind;
-    section.querySelectorAll('.acc').forEach((e) => { e.style.color = f.accent; });
-    $('pcta').style.background = f.accent;
-    $('pcta2').style.cssText = `border-color:${f.accent};color:${f.accent}`;
 
     seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.fm === state.format));
     flv.querySelectorAll('button').forEach((b) => {
       const on = b.dataset.fl === state.flavor;
       b.setAttribute('aria-pressed', on);
-      b.style.borderColor = on ? FLAVORS[b.dataset.fl].accent : '#fff';
+      b.style.borderColor = on ? FLAVORS[b.dataset.fl].accent : 'transparent';
     });
     moods.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.fl === state.flavor));
   }

@@ -1,5 +1,5 @@
 // Módulo "Lo que nos diferencia": tarjetas de ingredientes de Quemacel que se abren al tocarlas.
-import { QUEMACEL } from './data.js?v=13';
+import { QUEMACEL } from './data.js?v=14';
 
 export function initQuemacel() {
   const colA = document.getElementById('qa');
@@ -15,7 +15,7 @@ export function initQuemacel() {
     cards.forEach((c) => {
       const on = +c.dataset.i === i && c.getAttribute('aria-expanded') !== 'true';
       c.setAttribute('aria-expanded', on);
-      c.style.background = on ? c.dataset.c : '#16306B';
+      c.style.background = on ? c.dataset.c : '#1F4C42';
     });
   }
   cards.forEach((c) => c.addEventListener('click', () => open(+c.dataset.i)));

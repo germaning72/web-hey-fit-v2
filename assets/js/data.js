@@ -5,25 +5,25 @@
 export const FLAVORS = {
   summer: {
     name: 'Summer Breeze', flavor: 'piña colada', tag: 'Piña + coco',
-    tint: '#E2F7F5', circle: '#1DB5AF', accent: '#0B7470',
+    tint: '#D5EDEA', circle: '#20B2B3', accent: '#20B2B3',
     desc: 'Piña y coco en una gaseosa tropical y burbujeante. Un día de playa en cada sorbo, sin una gota de azúcar.',
     notes: ['Tropical', 'Refrescante', 'Para el verano']
   },
   tango: {
     name: 'Tango Twist', flavor: 'toronja y camu camu', tag: 'Toronja + camu camu',
-    tint: '#FFE8EE', circle: '#EC4D72', accent: '#B4214B',
+    tint: '#F2DAE3', circle: '#E76B96', accent: '#E76B96',
     desc: 'Un twist cítrico y frutal: la toronja se cruza con el camu camu, la superfruta de nuestra Amazonía.',
     notes: ['Cítrico', 'Atrevido', 'Superfruta peruana']
   },
   golden: {
     name: 'Golden Fizz', flavor: 'hierbaluisa', tag: 'Hierbaluisa',
-    tint: '#FFF5D1', circle: '#F7C51C', accent: '#1D47B8',
+    tint: '#EEEABB', circle: '#E0C322', accent: '#E0C322',
     desc: 'Inspirada en la hierbaluisa, un sabor fresco y bien peruano que ya conoces, ahora en versión Hey Fit.',
     notes: ['Fresco', 'Clásico peruano', 'Herbal']
   },
   black: {
     name: 'Black Fizz', flavor: 'cola negra', tag: 'Lo nuevo',
-    tint: '#FDE6E4', circle: '#D7262E', accent: '#B0141C',
+    tint: '#F0D8D0', circle: '#DC3C40', accent: '#DC3C40',
     desc: 'Todo el carácter de una cola negra, con sus burbujas de siempre y sin azúcar ni calorías.',
     notes: ['Intenso', 'Cola negra', 'Para compartir']
   }
@@ -43,10 +43,10 @@ export const MOODS = [
 ];
 
 export const QUEMACEL = [
-  { name: 'Té verde', text: 'Extracto natural de hojas de té verde, conocido por sus antioxidantes.', color: '#1DB5AF' },
-  { name: 'Café verde', text: 'Extracto de granos de café sin tostar, el toque que te mantiene en movimiento.', color: '#F7C51C' },
-  { name: 'L-carnitina', text: 'Nutriente que participa en el metabolismo energético de tu cuerpo.', color: '#EC4D72' },
-  { name: 'Fibra soluble', text: 'Sí: tu gaseosa también tiene fibra.', color: '#DDE81F' }
+  { name: 'Té verde', text: 'Extracto natural de hojas de té verde, conocido por sus antioxidantes.', color: '#20B2B3' },
+  { name: 'Café verde', text: 'Extracto de granos de café sin tostar, el toque que te mantiene en movimiento.', color: '#E0C322' },
+  { name: 'L-carnitina', text: 'Nutriente que participa en el metabolismo energético de tu cuerpo.', color: '#E76B96' },
+  { name: 'Fibra soluble', text: 'Sí: tu gaseosa también tiene fibra.', color: '#C9F052' }
 ];
 
 export const BENEFITS = ['0% azúcar', '0% calorías', 'Sin aspartame', 'Colorantes naturales', 'Vitaminas B6, B12 y D', 'Con Quemacel'];
